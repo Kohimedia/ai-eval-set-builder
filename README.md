@@ -20,14 +20,39 @@ A demo that works once proves nothing. This skill turns an agent's or workflow's
 
 Trigger phrases: "build evals", "test our chatbot", "how do we know the agent works".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/ai-eval-set-builder` | `.claude/skills/ai-eval-set-builder` |
+| OpenAI Codex | `~/.agents/skills/ai-eval-set-builder` | `.agents/skills/ai-eval-set-builder` |
+| OpenCode | `~/.config/opencode/skills/ai-eval-set-builder` | `.opencode/skills/ai-eval-set-builder` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/ai-eval-set-builder.git ~/.claude/skills/ai-eval-set-builder
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/ai-eval-set-builder.git ~/.agents/skills/ai-eval-set-builder
+```
+
+Older Codex builds read `~/.codex/skills/ai-eval-set-builder` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -67,7 +92,7 @@ The rubric scores accuracy, grounding, safety, and language; the threshold appli
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 6/10 cases, mean score 84.2.
+Status: passed 9/10 cases (mean score 88.0) on 2026-12-06.
 
 ## Regional notes
 
